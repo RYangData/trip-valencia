@@ -2,6 +2,8 @@
 
 A one-page web app for a long weekend in Valencia with friends: one map with everything on it, a day switcher, beaches, food and drink, a coworking spot for the Friday, and a write-up of a day trip to Peñíscola. It is the cleanest of my trip apps and the pattern the Balkans app was cloned from.
 
+Live: https://valencia-boys.vercel.app
+
 ## Features
 
 - One Leaflet map with every pin (sights, stays, airport, food, beaches, beach clubs, coworking), filter chips, and a list that stays in sync with the map
