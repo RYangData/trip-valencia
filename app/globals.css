@@ -1,0 +1,477 @@
+@import "tailwindcss";
+
+/* ── Azulejo: tile-white paper, cobalt ink, one Valencian orange. See DESIGN.md ── */
+:root {
+  --paper: #f5f2ea;
+  --paper-deep: #ebe5d6;
+  --card: #fffdf8;
+  --line: #ddd6c6;
+  --sea: #17497f;
+  --sea-deep: #10305a;
+  --orange: #b3470f;
+  --orange-deep: #933a0c;
+  --sun: #efb944;
+  --ink: #1e2b38;
+  --ink-soft: #4a5866;
+
+  --radius: 16px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --glass: rgb(255 253 248 / 0.86);
+}
+
+@theme inline {
+  --color-sand: var(--paper);
+  --color-sanddeep: var(--paper-deep);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-sea: var(--sea);
+  --color-seadeep: var(--sea-deep);
+  --color-orange: var(--orange);
+  --color-orangedeep: var(--orange-deep);
+  --color-sun: var(--sun);
+  --color-ink: var(--ink);
+  --color-inksoft: var(--ink-soft);
+
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-synthesis: none;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+/* ── The type scale: seven styles, nothing else ── */
+.t-display,
+.t-h1,
+.t-h2,
+.t-h3 {
+  font-family: var(--font-display);
+  color: var(--sea-deep);
+  text-wrap: balance;
+}
+.t-display {
+  font-size: clamp(3.25rem, 11vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+.t-h1 {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.t-h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.t-h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.t-body {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.t-caption {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.t-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.t-label.is-sea {
+  color: var(--sea);
+}
+
+/* ── The one card ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.card-img {
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+}
+
+/* Frosted glass: only over the photograph or as floating chrome */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid rgb(255 255 255 / 0.55);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 1px 2px rgb(16 48 90 / 0.08),
+    0 18px 40px -22px rgb(16 48 90 / 0.45);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgb(255 253 248 / 0.96);
+  }
+}
+
+/* ── Buttons, chips, tags ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 180ms var(--ease),
+    border-color 180ms var(--ease),
+    color 180ms var(--ease),
+    transform 180ms var(--ease);
+}
+.btn-primary {
+  background: var(--orange);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--orange-deep);
+}
+.btn-solid {
+  background: var(--sea);
+  color: #fff;
+}
+.btn-solid:hover {
+  background: var(--sea-deep);
+}
+.btn-quiet {
+  border-color: rgb(23 73 127 / 0.35);
+  color: var(--sea);
+  background: transparent;
+}
+.btn-quiet:hover {
+  border-color: var(--sea);
+  background: rgb(23 73 127 / 0.07);
+}
+.btn-lg {
+  min-height: 48px;
+  padding: 0.7rem 1.4rem;
+  font-size: 0.9375rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--sea);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 180ms var(--ease),
+    border-color 180ms var(--ease),
+    color 180ms var(--ease);
+}
+.chip:hover {
+  border-color: var(--sea);
+}
+.chip[aria-pressed="true"] {
+  background: var(--sea);
+  border-color: var(--sea);
+  color: #fff;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--paper-deep);
+  color: var(--sea-deep);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+/* A value hidden on purpose. The real value is not in the source. */
+.masked {
+  display: inline-block;
+  padding: 0 0.45em;
+  border: 1px dashed rgb(23 73 127 / 0.5);
+  border-radius: 6px;
+  background: var(--paper-deep);
+  color: var(--sea-deep);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.tag.is-warn {
+  background: var(--orange);
+  color: #fff;
+}
+
+@media (pointer: coarse) {
+  .btn,
+  .chip {
+    min-height: 44px;
+  }
+}
+
+/* Row of key/value facts used inside cards */
+.facts {
+  border-top: 1px solid var(--line);
+}
+.facts > div {
+  display: grid;
+  gap: 0.1rem 0.75rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 640px) {
+  .facts > div {
+    grid-template-columns: 6.5rem 1fr;
+  }
+}
+.facts dt {
+  padding-top: 0.15rem;
+}
+
+.dots > li {
+  position: relative;
+  padding-left: 1rem;
+}
+.dots > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  background: var(--orange);
+}
+
+.rule {
+  height: 3px;
+  background: linear-gradient(90deg, var(--sea) 0 60%, var(--orange) 60% 85%, var(--sun) 85%);
+}
+
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px;
+  }
+}
+
+/* ── Hero CTA: the hover says what the click gets you ── */
+.cta .cta-labels {
+  display: grid;
+  justify-items: center;
+}
+.cta .cta-labels > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity 180ms var(--ease),
+    transform 180ms var(--ease);
+}
+.cta .cta-b {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.cta:hover,
+.cta:focus-visible {
+  transform: translateY(-2px);
+}
+.cta:hover .cta-a,
+.cta:focus-visible .cta-a {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+.cta:hover .cta-b,
+.cta:focus-visible .cta-b {
+  opacity: 1;
+  transform: none;
+}
+.cta:hover .cta-arrow,
+.cta:focus-visible .cta-arrow {
+  animation: nudge 900ms var(--ease) infinite;
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+/* ── Leaflet ── */
+div.leaflet-container {
+  font-family: var(--font-sans);
+  background: #dceaf4;
+}
+.leaflet-container .leaflet-popup-content-wrapper {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: 0 14px 34px -18px rgb(16 48 90 / 0.5);
+  padding: 0;
+  overflow: hidden;
+}
+.leaflet-container .leaflet-popup-content {
+  margin: 0;
+  width: 250px !important;
+  font-size: inherit;
+  line-height: inherit;
+}
+.leaflet-container .leaflet-popup-content p {
+  margin: 0;
+}
+.leaflet-container .leaflet-popup-tip {
+  box-shadow: none;
+  background: var(--card);
+}
+.leaflet-container a.leaflet-popup-close-button {
+  width: 32px;
+  height: 32px;
+  font-size: 22px;
+  line-height: 32px;
+  color: var(--sea-deep);
+  background: rgb(255 253 248 / 0.85);
+  border-radius: 0 0 0 10px;
+}
+.leaflet-container a.btn-solid {
+  color: #fff;
+}
+.leaflet-container .leaflet-bar a,
+.leaflet-container .leaflet-bar a:hover {
+  color: var(--sea);
+}
+.leaflet-container.leaflet-touch .leaflet-bar a {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+}
+/* Leaflet ships these at z-index:1000, same as the sticky nav. Keep them under it. */
+.leaflet-container .leaflet-top,
+.leaflet-container .leaflet-bottom {
+  z-index: 500;
+}
+
+/* On a phone the map box is short, so a tall popup gets clipped.
+   Cap the body and let it scroll inside the popup. */
+@media (max-width: 640px) {
+  .leaflet-container .leaflet-popup-content .vlc-pop-blurb {
+    max-height: 5.5rem;
+    overflow-y: auto;
+  }
+  .leaflet-container .leaflet-popup-content img {
+    height: 5.5rem;
+  }
+}
+
+/* Hover preview: Leaflet's default tooltip padding would crop the image */
+.leaflet-container .leaflet-tooltip.vlc-tip {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 30px -16px rgb(16 48 90 / 0.5);
+  background: var(--card);
+  white-space: normal;
+}
+.leaflet-container .leaflet-tooltip.vlc-tip::before {
+  border-top-color: var(--line);
+}
+
+/* Pins */
+.vlc-pin {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--sea);
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 6px 14px -6px rgb(16 48 90 / 0.7);
+}
+.vlc-pin > * {
+  transform: rotate(45deg);
+}
+.vlc-pin svg {
+  width: 16px;
+  height: 16px;
+}
+.vlc-pin.is-fav {
+  background: var(--orange);
+}
+.vlc-pin.is-active {
+  background: var(--orange-deep);
+  transform: rotate(-45deg) scale(1.18);
+}
+.vlc-pin.num {
+  background: var(--orange);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(23 73 127 / 0.3) transparent;
+}
+
+/* Sections sit under the sticky header */
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

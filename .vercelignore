@@ -1,0 +1,6 @@
+.next
+node_modules
+BRIEF.md
+DESIGN.md
+scripts/*.mjs
+_private
